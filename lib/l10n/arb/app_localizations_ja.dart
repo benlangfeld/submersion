@@ -66861,4 +66861,21 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get equipment_typePicker_anyType => 'すべての種類';
+
+  @override
+  String get cylinderConfigs_transmitter => 'トランスミッター';
+
+  @override
+  String get cylinderConfigs_transmitterNone => 'なし';
+
+  @override
+  String get cylinderConfigs_transmitterHelp =>
+      'この構成のトランスミッターとまったく同じものを記録したダウンロードでは、このトランスミッターのタンクにこのタンクの役割、ラベル、サイズが設定されます。';
+
+  @override
+  String get transmitters_onConfiguration => 'タンク構成で設定';
+
+  @override
+  String get transmitters_field_onConfiguration =>
+      'このトランスミッターは構成のタンクに割り当てられています。ダウンロードでは、下の設定ではなく、ダイビングに合う構成から設定されます。';
 }

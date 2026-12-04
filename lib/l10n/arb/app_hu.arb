@@ -20155,5 +20155,10 @@
   "equipment_typeGroup_consumables": "Fogyóeszközök és egyéb",
   "equipment_typePicker_searchHint": "Keresés név vagy kifejezés alapján",
   "equipment_typePicker_noMatches": "Nincs egyező típus",
-  "equipment_typePicker_anyType": "Bármely típus"
+  "equipment_typePicker_anyType": "Bármely típus",
+  "cylinderConfigs_transmitter": "Jeladó",
+  "cylinderConfigs_transmitterNone": "Nincs",
+  "cylinderConfigs_transmitterHelp": "Azok a letöltések, amelyek pontosan ennek a konfigurációnak a jeladóit jelentik, ennek a jeladónak a palackjára átveszik a szerepet, a címkét és a méretet.",
+  "transmitters_onConfiguration": "Palackkonfigurációkkal beállítva",
+  "transmitters_field_onConfiguration": "Ez a jeladó a konfigurációid palackjain van. A letöltések a merüléshez illő konfiguráció szerint állítják be, nem az alábbi beállítások szerint."
 }

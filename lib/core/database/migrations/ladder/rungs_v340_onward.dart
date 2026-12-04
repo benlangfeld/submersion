@@ -500,5 +500,11 @@ extension RungsFromV340 on AppDatabase {
     // beforeOpen. The floor rises to 411 (see minimumCompatibleSchemaVersion).
     if (from < 411) await _assertPlanPrintedRuntimeColumn();
     if (from < 411) await reportProgress();
+
+    // v412 (issue #5323): cylinder_config_items.transmitter_equipment_id,
+    // the Transmitter gear item on a saved cylinder. Nullable, no backfill; re-asserted in
+    // beforeOpen. The floor does not move.
+    if (from < 412) await _assertCylinderConfigItemTransmitterColumn();
+    if (from < 412) await reportProgress();
   }
 }

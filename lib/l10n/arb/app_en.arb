@@ -40234,5 +40234,15 @@
   "equipment_typePicker_noMatches": "No type matches",
   "@equipment_typePicker_noMatches": {"description": "Shown in the equipment type picker when the search matches no type"},
   "equipment_typePicker_anyType": "Any type",
-  "@equipment_typePicker_anyType": {"description": "Service type editor: shown in the Applies to field when no equipment type is chosen, meaning the service type applies to every type"}
+  "@equipment_typePicker_anyType": {"description": "Service type editor: shown in the Applies to field when no equipment type is chosen, meaning the service type applies to every type"},
+  "cylinderConfigs_transmitter": "Transmitter",
+  "@cylinderConfigs_transmitter": {"description": "Cylinder configuration editor: label of the field naming the Transmitter gear item on a saved cylinder"},
+  "cylinderConfigs_transmitterNone": "None",
+  "@cylinderConfigs_transmitterNone": {"description": "Cylinder configuration editor: the transmitter field's choice for a cylinder without a transmitter"},
+  "cylinderConfigs_transmitterHelp": "Downloads that report exactly this configuration's transmitters give this cylinder's tank its role, label and size.",
+  "@cylinderConfigs_transmitterHelp": {"description": "Cylinder configuration editor: helper under the transmitter field, saying what a download does with it"},
+  "transmitters_onConfiguration": "Set up by cylinder configurations",
+  "@transmitters_onConfiguration": {"description": "Transmitters list and the transmitter section: shown in place of the cylinder setup when a cylinder configuration names this transmitter"},
+  "transmitters_field_onConfiguration": "This transmitter is on cylinders in your configurations. Downloads set it up from the configuration the dive fits, not from the setup below.",
+  "@transmitters_field_onConfiguration": {"description": "Transmitter key editor: note above the setup fields when a cylinder configuration names this transmitter"}
 }

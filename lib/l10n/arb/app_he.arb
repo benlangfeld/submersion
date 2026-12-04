@@ -20155,5 +20155,10 @@
   "equipment_typeGroup_consumables": "מתכלים ואחר",
   "equipment_typePicker_searchHint": "חיפוש לפי שם או מונח",
   "equipment_typePicker_noMatches": "אין סוג תואם",
-  "equipment_typePicker_anyType": "כל סוג"
+  "equipment_typePicker_anyType": "כל סוג",
+  "cylinderConfigs_transmitter": "משדר",
+  "cylinderConfigs_transmitterNone": "ללא",
+  "cylinderConfigs_transmitterHelp": "הורדות שמדווחות בדיוק על המשדרים של תצורה זו נותנות לבלון של משדר זה את התפקיד, התווית והגודל שלו.",
+  "transmitters_onConfiguration": "מוגדר דרך תצורות בלונים",
+  "transmitters_field_onConfiguration": "משדר זה נמצא על בלונים בתצורות שלך. הורדות מגדירות אותו לפי התצורה שמתאימה לצלילה, ולא לפי ההגדרות שלמטה."
 }

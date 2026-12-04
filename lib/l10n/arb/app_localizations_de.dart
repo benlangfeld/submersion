@@ -69560,4 +69560,22 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get equipment_typePicker_anyType => 'Alle Typen';
+
+  @override
+  String get cylinderConfigs_transmitter => 'Sender';
+
+  @override
+  String get cylinderConfigs_transmitterNone => 'Keiner';
+
+  @override
+  String get cylinderConfigs_transmitterHelp =>
+      'Downloads, die genau die Sender dieser Konfiguration melden, geben der Flasche dieses Senders ihre Rolle, Bezeichnung und Größe.';
+
+  @override
+  String get transmitters_onConfiguration =>
+      'Über Flaschenkonfigurationen eingerichtet';
+
+  @override
+  String get transmitters_field_onConfiguration =>
+      'Dieser Sender sitzt auf Flaschen in deinen Konfigurationen. Downloads richten ihn nach der Konfiguration ein, zu der der Tauchgang passt, nicht nach den Angaben unten.';
 }

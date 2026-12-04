@@ -20154,5 +20154,10 @@
   "equipment_typeGroup_consumables": "消耗品・その他",
   "equipment_typePicker_searchHint": "名前や用語で検索",
   "equipment_typePicker_noMatches": "一致する種類がありません",
-  "equipment_typePicker_anyType": "すべての種類"
+  "equipment_typePicker_anyType": "すべての種類",
+  "cylinderConfigs_transmitter": "トランスミッター",
+  "cylinderConfigs_transmitterNone": "なし",
+  "cylinderConfigs_transmitterHelp": "この構成のトランスミッターとまったく同じものを記録したダウンロードでは、このトランスミッターのタンクにこのタンクの役割、ラベル、サイズが設定されます。",
+  "transmitters_onConfiguration": "タンク構成で設定",
+  "transmitters_field_onConfiguration": "このトランスミッターは構成のタンクに割り当てられています。ダウンロードでは、下の設定ではなく、ダイビングに合う構成から設定されます。"
 }

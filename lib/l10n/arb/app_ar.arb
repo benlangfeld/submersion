@@ -20155,5 +20155,10 @@
   "equipment_typeGroup_consumables": "المستهلكات وغيرها",
   "equipment_typePicker_searchHint": "البحث بالاسم أو المصطلح",
   "equipment_typePicker_noMatches": "لا يوجد نوع مطابق",
-  "equipment_typePicker_anyType": "أي نوع"
+  "equipment_typePicker_anyType": "أي نوع",
+  "cylinderConfigs_transmitter": "جهاز إرسال",
+  "cylinderConfigs_transmitterNone": "لا شيء",
+  "cylinderConfigs_transmitterHelp": "التنزيلات التي تبلغ عن أجهزة الإرسال الخاصة بهذا الإعداد تمامًا تمنح أسطوانة جهاز الإرسال هذا دورها وتسميتها وحجمها.",
+  "transmitters_onConfiguration": "معدّ عبر إعدادات الأسطوانات",
+  "transmitters_field_onConfiguration": "جهاز الإرسال هذا موجود على أسطوانات في إعداداتك. تعدّه التنزيلات وفق الإعداد الذي يناسب الغطسة، لا وفق الإعدادات أدناه."
 }

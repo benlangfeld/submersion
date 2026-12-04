@@ -20155,5 +20155,10 @@
   "equipment_typeGroup_consumables": "Consumabili e altro",
   "equipment_typePicker_searchHint": "Cerca per nome o termine",
   "equipment_typePicker_noMatches": "Nessun tipo corrisponde",
-  "equipment_typePicker_anyType": "Qualsiasi tipo"
+  "equipment_typePicker_anyType": "Qualsiasi tipo",
+  "cylinderConfigs_transmitter": "Trasmettitore",
+  "cylinderConfigs_transmitterNone": "Nessuno",
+  "cylinderConfigs_transmitterHelp": "I download che riportano esattamente i trasmettitori di questa configurazione danno alla bombola di questo trasmettitore il suo ruolo, l'etichetta e la dimensione.",
+  "transmitters_onConfiguration": "Impostato dalle configurazioni bombole",
+  "transmitters_field_onConfiguration": "Questo trasmettitore è su bombole delle tue configurazioni. I download lo impostano dalla configurazione adatta all'immersione, non dalle impostazioni qui sotto."
 }
