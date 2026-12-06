@@ -7881,6 +7881,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get diveLog_detail_label_currentStrength => 'Áramlat erőssége';
 
   @override
+  String get diveLog_detail_label_exposureProtection => 'Hővédelem';
+
+  @override
   String get diveLog_detail_label_diveComputer => 'Merülésszámítógép';
 
   @override
@@ -8330,6 +8333,10 @@ class AppLocalizationsHu extends AppLocalizations {
       'A használt felszerelés, a merülésszámához és a szervizelési előzményeihez. Az itt felsorolt palack nem ad gázadatot; vegye fel a Palackok közé is.';
 
   @override
+  String get diveLog_edit_exposureProtectionCaption =>
+      'Amit viseltél. Olyan ruhához, amely nincs a felszerelésed között, például bérelt; a ruhastatisztika először a felszerelésedben lévő ruhát használja.';
+
+  @override
   String diveLog_edit_errorLoadingDiveTypes(Object error) {
     return 'Hiba a merülés típusok betöltésekor: $error';
   }
@@ -8437,6 +8444,9 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get diveLog_edit_label_currentStrength => 'Áramlat erőssége';
+
+  @override
+  String get diveLog_edit_label_exposureProtection => 'Hővédelem';
 
   @override
   String get diveLog_edit_label_diveTypes => 'Merülés típusok';
@@ -14750,6 +14760,21 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get enum_currentStrength_strong => 'Erős';
+
+  @override
+  String get enum_exposureProtection_none => 'Nincs';
+
+  @override
+  String get enum_exposureProtection_shorty => 'Shorty';
+
+  @override
+  String get enum_exposureProtection_wetsuit => 'Neoprén ruha';
+
+  @override
+  String get enum_exposureProtection_semiDry => 'Félszáraz ruha';
+
+  @override
+  String get enum_exposureProtection_drysuit => 'Száraz ruha';
 
   @override
   String get enum_diveMode_ccr => 'Zárt körű visszalélegeztető';
@@ -45058,6 +45083,9 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get insights_suitType_style_semiDry => 'félszáraz';
+
+  @override
+  String get insights_suitType_none => 'Ruha nélkül';
 
   @override
   String get diveLog_filter_sectionSuitThickness => 'Ruhavastagság (mm)';

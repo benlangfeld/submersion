@@ -1538,6 +1538,17 @@ class UddfFullImportService {
         );
       }
 
+      final exposureProtection = UddfImportParsers.getElementText(
+        afterElement,
+        'exposureprotection',
+      );
+      if (exposureProtection != null) {
+        diveData['exposureProtection'] = UddfImportParsers.parseEnumValue(
+          exposureProtection,
+          enums.ExposureProtection.values,
+        );
+      }
+
       final swellHeight = UddfImportParsers.getElementText(
         afterElement,
         'swellheight',

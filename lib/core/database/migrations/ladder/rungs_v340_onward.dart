@@ -527,5 +527,10 @@ extension RungsFromV340 on AppDatabase {
     // Re-asserted in beforeOpen. The floor does not move.
     if (from < 416) await _assertServiceStatusSoonestColumn();
     if (from < 416) await reportProgress();
+
+    // v417: dives.exposure_protection (issue #5144). Column only, no
+    // backfill; re-asserted in beforeOpen. The floor does not move.
+    if (from < 417) await _assertDiveExposureProtectionColumn();
+    if (from < 417) await reportProgress();
   }
 }

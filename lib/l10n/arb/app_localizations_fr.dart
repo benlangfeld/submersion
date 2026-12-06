@@ -7915,6 +7915,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get diveLog_detail_label_currentStrength => 'Force du courant';
 
   @override
+  String get diveLog_detail_label_exposureProtection => 'Protection thermique';
+
+  @override
   String get diveLog_detail_label_diveComputer => 'Ordinateur de plongée';
 
   @override
@@ -8366,6 +8369,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le matériel utilisé, pour son nombre de plongées et son historique d\'entretien. Un bloc listé ici n\'apporte aucune donnée de gaz ; ajoutez-le aussi dans Blocs.';
 
   @override
+  String get diveLog_edit_exposureProtectionCaption =>
+      'Ce que vous portiez. Pour une combinaison absente de votre équipement, comme une location ; les statistiques de combinaison utilisent d’abord une combinaison de votre équipement.';
+
+  @override
   String diveLog_edit_errorLoadingDiveTypes(Object error) {
     return 'Erreur lors du chargement des types de plongée : $error';
   }
@@ -8475,6 +8482,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get diveLog_edit_label_currentStrength => 'Force du courant';
+
+  @override
+  String get diveLog_edit_label_exposureProtection => 'Protection thermique';
 
   @override
   String get diveLog_edit_label_diveTypes => 'Types de plongée';
@@ -14815,6 +14825,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get enum_currentStrength_strong => 'Fort';
+
+  @override
+  String get enum_exposureProtection_none => 'Aucune';
+
+  @override
+  String get enum_exposureProtection_shorty => 'Shorty';
+
+  @override
+  String get enum_exposureProtection_wetsuit => 'Combinaison';
+
+  @override
+  String get enum_exposureProtection_semiDry => 'Semi-étanche';
+
+  @override
+  String get enum_exposureProtection_drysuit => 'Combinaison étanche';
 
   @override
   String get enum_diveMode_ccr => 'Recycleur à circuit fermé';
@@ -45433,6 +45458,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get insights_suitType_style_semiDry => 'semi-étanche';
+
+  @override
+  String get insights_suitType_none => 'Sans combinaison';
 
   @override
   String get diveLog_filter_sectionSuitThickness =>
