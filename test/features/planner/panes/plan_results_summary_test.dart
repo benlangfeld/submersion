@@ -171,6 +171,34 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('the supplied bailout figures keep their table minutes and TTS', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      deco: false,
+      figures: const PlanHeadlineFigures(
+        runtimeSeconds: 3060,
+        ndlSeconds: -1,
+        owesDecompression: true,
+        ttsSeconds: 1500,
+        decoSeconds: 660,
+        cnsEnd: 37,
+        runtimeMinutes: 52,
+        ttsMinutes: 26,
+        decoMinutes: 11,
+        ndlMinutes: -1,
+        isBailout: true,
+      ),
+    );
+
+    expect(find.text("52'"), findsOneWidget);
+    expect(find.text("26'"), findsOneWidget);
+    expect(find.text('37%'), findsOneWidget);
+    expect(find.text('TTS'), findsOneWidget);
+    expect(find.text('NDL'), findsNothing);
+  });
+
   testWidgets('summary help keeps a 48 px target and opens the results info', (
     tester,
   ) async {
