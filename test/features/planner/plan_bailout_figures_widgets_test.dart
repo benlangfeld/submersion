@@ -16,6 +16,7 @@ import 'package:submersion/features/planner/presentation/providers/plan_headline
 import 'package:submersion/features/planner/presentation/providers/plan_results_providers.dart';
 import 'package:submersion/features/planner/presentation/widgets/plan_chart_readouts.dart';
 import 'package:submersion/features/planner/presentation/widgets/plan_kit.dart';
+import 'package:submersion/features/planner/presentation/widgets/plan_results_summary.dart';
 import 'package:submersion/features/planner/presentation/widgets/plan_status_chips.dart';
 import 'package:submersion/features/settings/presentation/providers/settings_providers.dart';
 import 'package:submersion/l10n/arb/app_localizations_en.dart';
@@ -160,7 +161,7 @@ void main() {
     );
   });
 
-  testWidgets("the Results tiles show the bailout's figures", (tester) async {
+  testWidgets("the Results summary shows the bailout's figures", (tester) async {
     final container = await _mount(
       tester,
       PlanResultsPane(controller: ScrollController()),
@@ -168,14 +169,13 @@ void main() {
 
     final figures = container.read(planHeadlineFiguresProvider);
     String minutes(int minutes) => "$minutes'";
-    PlanStatTile tile(String label) => tester.widget<PlanStatTile>(
-      find.byWidgetPredicate((w) => w is PlanStatTile && w.label == label),
-    );
-    expect(tile('Runtime').value, minutes(figures.runtimeMinutes));
-    expect(tile('TTS').value, minutes(figures.ttsMinutes));
-    expect(tile('CNS').value, '${figures.cnsEnd.round()}%');
+    final summary = find.byType(PlanResultsSummary);
+    Finder value(String text) => find.descendant(of: summary, matching: find.text(text));
+    expect(value(minutes(figures.runtimeMinutes)), findsOneWidget);
+    expect(value(minutes(figures.ttsMinutes)), findsOneWidget);
+    expect(value('${figures.cnsEnd.round()}%'), findsOneWidget);
     final issues = container.read(activePlanOutcomeProvider).issues;
-    expect(tile('Warnings').value, '${groupPlanIssues(issues).length}');
+    expect(value('${groupPlanIssues(issues).length}'), findsOneWidget);
   });
 
   testWidgets("without a picture the figures stay the plan's", (tester) async {
@@ -202,6 +202,28 @@ void main() {
 
     expect(halfOpacityAbove(find.text('Runtime')), findsNothing);
     expect(halfOpacityAbove(find.text('TTS')), findsNothing);
+  });
+
+  testWidgets('the summary dims stale bailout figures but keeps warnings current', (tester) async {
+    final picture = const BailoutSolver().solve(_plan())!;
+    await _mount(
+      tester,
+      PlanResultsPane(controller: ScrollController()),
+      overrides: [
+        planChartBailoutProvider.overrideWith(
+          (ref) => (
+            picture: picture,
+            status: PlanResultStatus.updating,
+            gasGap: null,
+          ),
+        ),
+      ],
+    );
+
+    expect(halfOpacityAbove(find.text('RUNTIME')), findsOneWidget);
+    expect(halfOpacityAbove(find.text('TTS')), findsOneWidget);
+    expect(halfOpacityAbove(find.text('CNS')), findsOneWidget);
+    expect(halfOpacityAbove(find.text('WARNINGS')), findsNothing);
   });
 
   testWidgets('stale bailout figures are dimmed on the desktop chips too', (
@@ -250,7 +272,7 @@ void main() {
     expect(dimmed, findsOneWidget);
   });
 
-  testWidgets('chips, readouts and tiles show the same runtime as the table', (
+  testWidgets('chips, readouts and summary show the same runtime as the table', (
     tester,
   ) async {
     final container = await _mount(
@@ -278,19 +300,10 @@ void main() {
           .value,
       '$table′',
     );
-    expect(
-      tester
-          .widget<PlanStatTile>(
-            find.byWidgetPredicate(
-              (w) => w is PlanStatTile && w.label == 'Runtime',
-            ),
-          )
-          .value,
-      "$table'",
-    );
+    expect(find.descendant(of: find.byType(PlanResultsSummary), matching: find.text("$table'")), findsOneWidget);
   });
 
-  testWidgets('the NDL tile never reads below zero', (tester) async {
+  testWidgets('the NDL summary never reads below zero', (tester) async {
     // Deep in deco at the bottom but no computed stops (the diver's own
     // stops clear it): NDL is the -1 sentinel while nothing is owed.
     const figures = PlanHeadlineFigures(
@@ -311,9 +324,6 @@ void main() {
       overrides: [planHeadlineFiguresProvider.overrideWithValue(figures)],
     );
 
-    final tile = tester.widget<PlanStatTile>(
-      find.byWidgetPredicate((w) => w is PlanStatTile && w.label == 'NDL'),
-    );
-    expect(tile.value, "0'");
+    expect(find.descendant(of: find.byType(PlanResultsSummary), matching: find.text("0'")), findsOneWidget);
   });
 }
