@@ -161,7 +161,9 @@ void main() {
     );
   });
 
-  testWidgets("the Results summary shows the bailout's figures", (tester) async {
+  testWidgets("the Results summary shows the bailout's figures", (
+    tester,
+  ) async {
     final container = await _mount(
       tester,
       PlanResultsPane(controller: ScrollController()),
@@ -170,7 +172,8 @@ void main() {
     final figures = container.read(planHeadlineFiguresProvider);
     String minutes(int minutes) => "$minutes'";
     final summary = find.byType(PlanResultsSummary);
-    Finder value(String text) => find.descendant(of: summary, matching: find.text(text));
+    Finder value(String text) =>
+        find.descendant(of: summary, matching: find.text(text));
     expect(value(minutes(figures.runtimeMinutes)), findsOneWidget);
     expect(value(minutes(figures.ttsMinutes)), findsOneWidget);
     expect(value('${figures.cnsEnd.round()}%'), findsOneWidget);
@@ -204,27 +207,30 @@ void main() {
     expect(halfOpacityAbove(find.text('TTS')), findsNothing);
   });
 
-  testWidgets('the summary dims stale bailout figures but keeps warnings current', (tester) async {
-    final picture = const BailoutSolver().solve(_plan())!;
-    await _mount(
-      tester,
-      PlanResultsPane(controller: ScrollController()),
-      overrides: [
-        planChartBailoutProvider.overrideWith(
-          (ref) => (
-            picture: picture,
-            status: PlanResultStatus.updating,
-            gasGap: null,
+  testWidgets(
+    'the summary dims stale bailout figures but keeps warnings current',
+    (tester) async {
+      final picture = const BailoutSolver().solve(_plan())!;
+      await _mount(
+        tester,
+        PlanResultsPane(controller: ScrollController()),
+        overrides: [
+          planChartBailoutProvider.overrideWith(
+            (ref) => (
+              picture: picture,
+              status: PlanResultStatus.updating,
+              gasGap: null,
+            ),
           ),
-        ),
-      ],
-    );
+        ],
+      );
 
-    expect(halfOpacityAbove(find.text('RUNTIME')), findsOneWidget);
-    expect(halfOpacityAbove(find.text('TTS')), findsOneWidget);
-    expect(halfOpacityAbove(find.text('CNS')), findsOneWidget);
-    expect(halfOpacityAbove(find.text('WARNINGS')), findsNothing);
-  });
+      expect(halfOpacityAbove(find.text('RUNTIME')), findsOneWidget);
+      expect(halfOpacityAbove(find.text('TTS')), findsOneWidget);
+      expect(halfOpacityAbove(find.text('CNS')), findsOneWidget);
+      expect(halfOpacityAbove(find.text('WARNINGS')), findsNothing);
+    },
+  );
 
   testWidgets('stale bailout figures are dimmed on the desktop chips too', (
     tester,
@@ -272,36 +278,43 @@ void main() {
     expect(dimmed, findsOneWidget);
   });
 
-  testWidgets('chips, readouts and summary show the same runtime as the table', (
-    tester,
-  ) async {
-    final container = await _mount(
-      tester,
-      Column(
-        children: [
-          PlanStatusChips(onIssuesTap: () {}),
-          SizedBox(height: 300, child: _readouts),
-          Expanded(child: PlanResultsPane(controller: ScrollController())),
-        ],
-      ),
-    );
+  testWidgets(
+    'chips, readouts and summary show the same runtime as the table',
+    (tester) async {
+      final container = await _mount(
+        tester,
+        Column(
+          children: [
+            PlanStatusChips(onIssuesTap: () {}),
+            SizedBox(height: 300, child: _readouts),
+            Expanded(child: PlanResultsPane(controller: ScrollController())),
+          ],
+        ),
+      );
 
-    final figures = container.read(planHeadlineFiguresProvider);
-    final picture = container.read(planChartBailoutProvider).picture!;
-    final table = scheduleLines(picture.worstCaseRows).last.runtimeMinutes;
-    expect(figures.runtimeMinutes, table);
-    expect(
-      tester
-          .widget<PlanChip>(
-            find.byWidgetPredicate(
-              (w) => w is PlanChip && w.label == 'Runtime',
-            ),
-          )
-          .value,
-      '$table′',
-    );
-    expect(find.descendant(of: find.byType(PlanResultsSummary), matching: find.text("$table'")), findsOneWidget);
-  });
+      final figures = container.read(planHeadlineFiguresProvider);
+      final picture = container.read(planChartBailoutProvider).picture!;
+      final table = scheduleLines(picture.worstCaseRows).last.runtimeMinutes;
+      expect(figures.runtimeMinutes, table);
+      expect(
+        tester
+            .widget<PlanChip>(
+              find.byWidgetPredicate(
+                (w) => w is PlanChip && w.label == 'Runtime',
+              ),
+            )
+            .value,
+        '$table′',
+      );
+      expect(
+        find.descendant(
+          of: find.byType(PlanResultsSummary),
+          matching: find.text("$table'"),
+        ),
+        findsOneWidget,
+      );
+    },
+  );
 
   testWidgets('the NDL summary never reads below zero', (tester) async {
     // Deep in deco at the bottom but no computed stops (the diver's own
@@ -324,6 +337,12 @@ void main() {
       overrides: [planHeadlineFiguresProvider.overrideWithValue(figures)],
     );
 
-    expect(find.descendant(of: find.byType(PlanResultsSummary), matching: find.text("0'")), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(PlanResultsSummary),
+        matching: find.text("0'"),
+      ),
+      findsOneWidget,
+    );
   });
 }

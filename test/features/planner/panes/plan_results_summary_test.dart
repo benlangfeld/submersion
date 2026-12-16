@@ -85,18 +85,20 @@ Future<void> _pump(
             width: width,
             child: PlanResultsSummary(
               outcome: outcome,
-              figures: figures ?? PlanHeadlineFigures(
-                runtimeSeconds: outcome.runtimeSeconds,
-                ndlSeconds: outcome.ndlAtBottom,
-                owesDecompression: outcome.owesDecompression,
-                ttsSeconds: outcome.ttsAtBottom,
-                decoSeconds: outcome.totalDecoSeconds,
-                cnsEnd: outcome.cnsEnd,
-                runtimeMinutes: 51,
-                ttsMinutes: 25,
-                decoMinutes: 11,
-                ndlMinutes: 10,
-              ),
+              figures:
+                  figures ??
+                  PlanHeadlineFigures(
+                    runtimeSeconds: outcome.runtimeSeconds,
+                    ndlSeconds: outcome.ndlAtBottom,
+                    owesDecompression: outcome.owesDecompression,
+                    ttsSeconds: outcome.ttsAtBottom,
+                    decoSeconds: outcome.totalDecoSeconds,
+                    cnsEnd: outcome.cnsEnd,
+                    runtimeMinutes: 51,
+                    ttsMinutes: 25,
+                    decoMinutes: 11,
+                    ndlMinutes: 10,
+                  ),
             ),
           ),
         ),

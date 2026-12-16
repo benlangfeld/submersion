@@ -41,7 +41,9 @@ class PlanResultsSummary extends StatelessWidget {
           label: inDeco
               ? context.l10n.divePlanner_label_tts
               : context.l10n.divePlanner_label_ndl,
-          value: minutes(inDeco ? figures.ttsMinutes : figures.ndlMinutes.clamp(0, 1 << 30)),
+          value: minutes(
+            inDeco ? figures.ttsMinutes : figures.ndlMinutes.clamp(0, 1 << 30),
+          ),
         ),
       ),
       // CNS is an untranslatable acronym (same precedent as CCR).
