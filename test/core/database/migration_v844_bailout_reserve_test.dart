@@ -7,13 +7,13 @@ import 'package:submersion/core/database/app_sql_functions.dart';
 import 'package:submersion/core/database/database.dart';
 
 void main() {
-  test('v834 advances the schema for the bailout reserve columns', () {
-    expect(AppDatabase.migrationVersions, contains(834));
-    expect(AppDatabase.currentSchemaVersion, greaterThanOrEqualTo(834));
+  test('v844 advances the schema for the bailout reserve columns', () {
+    expect(AppDatabase.migrationVersions, contains(844));
+    expect(AppDatabase.currentSchemaVersion, greaterThanOrEqualTo(844));
   });
 
-  test('v830 settings and plans retain their ordinary reserve on upgrade', () async {
-    final dir = Directory.systemTemp.createTempSync('v834_bailout');
+  test('v840 settings and plans retain their ordinary reserve on upgrade', () async {
+    final dir = Directory.systemTemp.createTempSync('v844_bailout');
     addTearDown(() => dir.deleteSync(recursive: true));
     final file = File(p.join(dir.path, 'plans.db'));
     AppDatabase open() =>
@@ -39,23 +39,28 @@ void main() {
           'ALTER TABLE diver_settings DROP COLUMN planner_$column',
         );
       }
-      await old.customStatement('PRAGMA user_version = 830');
+      await old.customStatement('PRAGMA user_version = 840');
     } finally {
       await old.close();
     }
-    final db = open();
-    addTearDown(db.close);
-    final settings = await db.select(db.diverSettings).getSingle();
+    final upgraded = open();
+    final settings = await upgraded.select(upgraded.diverSettings).getSingle();
     expect(settings.plannerReservePressure, 70);
     expect(settings.plannerBailoutResidualPressure, 50);
     expect(settings.plannerBailoutDemandMarginPercent, isNull);
     expect(settings.updatedAt, 3);
-    final plan = await db.select(db.divePlans).getSingle();
+    final plan = await upgraded.select(upgraded.divePlans).getSingle();
     expect(plan.reservePressure, 65);
     expect(plan.bailoutResidualPressure, isNull);
     expect(plan.bailoutDemandMarginPercent, isNull);
     expect(plan.updatedAt, 4);
-    final version = await db.customSelect('PRAGMA user_version').getSingle();
+    await upgraded.close();
+
+    final reopened = open();
+    addTearDown(reopened.close);
+    final version = await reopened
+        .customSelect('PRAGMA user_version')
+        .getSingle();
     expect(version.read<int>('user_version'), AppDatabase.currentSchemaVersion);
   });
 }

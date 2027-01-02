@@ -93,7 +93,7 @@ extension PlannerDefaultsMigrations on AppDatabase {
     );
   }
 
-  /// v795: separate bailout residual pressure and optional demand margin from
+  /// v844: separate bailout residual pressure and optional demand margin from
   /// the ordinary plan reserve (issue #6347). Existing divers retain the
   /// previous 50 bar bailout behaviour; a null margin means no extra demand.
   Future<void> _assertBailoutReserveColumns() async {

@@ -262,9 +262,16 @@ extension RungsFromV454 on AppDatabase {
     if (from < 830) await _assertPreDiveValueOptionalColumns();
     if (from < 830) await reportProgress();
 
-    // v834 (issue #6347): bailout residual pressure and optional demand
+    // v840 (issue #6410): dive_computers.is_backup, whether a merge leaves
+    // out the cylinders only this computer lists. Defaulted off, no backfill,
+    // re-asserted in beforeOpen. The floor does not move. Numbered 840: main
+    // holds 830, and open PRs claim up to 837 and 850.
+    if (from < 840) await _assertDiveComputerBackupColumn();
+    if (from < 840) await reportProgress();
+
+    // v844 (issue #6347): bailout residual pressure and optional demand
     // margin. Additive defaults preserve the existing 50 bar policy.
-    if (from < 834) await _assertBailoutReserveColumns();
-    if (from < 834) await reportProgress();
+    if (from < 844) await _assertBailoutReserveColumns();
+    if (from < 844) await reportProgress();
   }
 }

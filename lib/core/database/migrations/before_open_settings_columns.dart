@@ -151,7 +151,7 @@ extension BeforeOpenSettingsColumns on AppDatabase {
     // v820 backstop: the bailout gradient factors on diver_settings and
     // dive_plans (issue #5924).
     await _assertBailoutGradientFactorColumns();
-    // v834 backstop: separate bailout residual pressure and demand margin.
+    // v844 backstop: separate bailout residual pressure and demand margin.
     await _assertBailoutReserveColumns();
   }
 }
