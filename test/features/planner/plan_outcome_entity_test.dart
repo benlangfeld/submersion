@@ -27,7 +27,7 @@ void main() {
         threshold: 1.4,
       );
       expect(a, equals(b));
-      expect(a.props, hasLength(11));
+      expect(a.props, hasLength(12));
       // The donor and partner an overhead shortfall names (#5534) take part
       // in equality.
       expect(
@@ -44,6 +44,24 @@ void main() {
               value: 1.5,
               threshold: 1.4,
               people: [PlanIssuePerson.buddy(name: 'Ana', number: 1)],
+            ),
+          ),
+        ),
+      );
+      expect(
+        a,
+        isNot(
+          equals(
+            const PlanIssue(
+              type: PlanIssueType.ppO2High,
+              severity: PlanIssueSeverity.warning,
+              message: 'high',
+              atRuntime: 120,
+              atDepth: 40,
+              segmentId: 's1',
+              tankName: 'back bailout',
+              value: 1.5,
+              threshold: 1.4,
             ),
           ),
         ),

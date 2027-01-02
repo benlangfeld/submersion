@@ -107,7 +107,8 @@ void main() {
   List<PlanSegment> segments() =>
       List.of(container.read(divePlanNotifierProvider).segments);
 
-  Set<PlanIssueKey> picked() => container.read(highlightedPlanIssuesProvider);
+  Set<PlanIssueSelectionKey> picked() =>
+      container.read(highlightedPlanIssuesProvider);
 
   Future<TestGesture> mouse(WidgetTester tester) async {
     final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
